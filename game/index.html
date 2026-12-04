@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ember Reach — a deep-space survey game</title>
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<div id="app">
+  <header>
+    <h1>EMBER REACH</h1>
+    <p class="tagline">Survey the far chart. Every hop costs fuel and a day — choose the route that pays.</p>
+  </header>
+
+  <section id="status" aria-label="Ship status">
+    <div class="stat fuel-stat"><span class="label">FUEL</span><span class="fuel-bar"><span id="fuelFill"></span></span><span class="value" id="fuelNum">100 / 100</span></div>
+    <div class="stat"><span class="label">CREDITS</span><span class="value" id="credits">0 cr</span></div>
+    <div class="stat"><span class="label">MISSION DAY</span><span class="value" id="day">Day 1 / 18</span></div>
+    <div class="stat"><span class="label">SURVEYED</span><span class="value" id="scanned">1 / 8 sites</span></div>
+  </section>
+  <p id="statusLine" class="message info" role="status">Click a planet to burn for it, or fly with WASD / arrows.</p>
+
+  <div id="layout">
+    <section id="mapWrap">
+      <div id="map" aria-label="Star map">
+        <div id="stars"></div>
+        <div id="trail"></div>
+        <div id="ship"><span id="flame"></span>▲</div>
+      </div>
+      <div id="scanPanel" class="hidden" role="status">
+        <h2 id="scanTitle"></h2>
+        <p id="scanText"></p>
+        <p id="scanMeta"></p>
+        <button id="scanClose" type="button">CONTINUE</button>
+      </div>
+      <div id="startOverlay" class="overlay">
+        <h2>EMBER REACH</h2>
+        <p class="lede">You are the survey pilot of the far chart. Eight sites wait out there — and one beacon at the edge that no one has ever scanned.</p>
+        <h3>HOW TO PLAY</h3>
+        <ul>
+          <li><b>Click a planet</b> to burn for it. Each hop costs fuel by distance and one day.</li>
+          <li><b>Fly free</b> with WASD or arrow keys. Thrust drifts — plan your stop.</li>
+          <li><b>SCAN</b> with Space or the button when you are in range of a planet.</li>
+          <li>Discoveries pay credits and change the trip: ice refuels you, a derelict halves thrust burn, an ancient relay unlocks the Ember Gate.</li>
+          <li>Survey the <b>Ember Gate</b> to complete the mission. Run dry and you are stranded; day 18 recalls the ship.</li>
+        </ul>
+        <button id="startBtn" class="big-btn" type="button">LAUNCH SURVEY — Enter</button>
+      </div>
+      <div id="endOverlay" class="overlay hidden">
+        <h2 id="endTitle"></h2>
+        <p id="endText"></p>
+        <p id="endStats"></p>
+        <button id="againBtn" class="big-btn" type="button">SURVEY AGAIN — R</button>
+      </div>
+    </section>
+
+    <aside id="side">
+      <h2>DISCOVERY LOG</h2>
+      <ol id="logList"></ol>
+      <button id="scanBtn" class="big-btn" type="button">SCAN — Space</button>
+      <p class="hint">Click a planet to burn for it. Fly free with WASD or arrow keys. Scan when in range. R starts a new survey.</p>
+    </aside>
+  </div>
+
+  <footer>Ember Reach — an original deep-space survey game. No network, no sound, just the chart, the fuel gauge and the log.</footer>
+</div>
+<p id="sr-status" class="sr-only" role="status" aria-live="polite"></p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
